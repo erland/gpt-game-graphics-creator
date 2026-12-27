@@ -14,7 +14,7 @@ Game Graphics Creator specifies, creates, validates and revises technically usab
 The original 1.7.1 distribution engine is vendored in `scripts/` and `templates/` to preserve the established offline CI/release workflow.
 
 ```bash
-python -m pip install PyYAML
+python -m pip install PyYAML Pillow jsonschema
 python scripts/build_distributions.py --project-root . --version "$(cat VERSION)"
 python scripts/validate_distributions.py --project-root .
 python scripts/validate_generated_delivery.py --project-root . --version "$(cat VERSION)" --require-current-targets

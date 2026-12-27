@@ -28,7 +28,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Dependencies
-        run: python -m pip install PyYAML Pillow
+        run: python -m pip install PyYAML Pillow jsonschema
       - name: Verify pinned engine sources and runtime configuration
         run: |
           test -f scripts/build_distributions.py
