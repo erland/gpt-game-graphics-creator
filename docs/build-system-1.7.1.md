@@ -1,0 +1,3 @@
+# Build system — GPT Byggaren 1.7.1
+
+Original canonical engine installed using its installer; engine self-test passed. Build targets and exact filenames derive from `gpt-project.yaml` (runtime target contract 2). The source includes the vendored engine, as in the previous release; no network dependency to fetch the engine is needed. CI uses PyYAML, validates source before building, runs the existing regression guards, validates generated distribution and delivery outputs, and publishes seven ZIPs only on explicit release triggers. Project version and engine version are independent. See [README](../README.md).

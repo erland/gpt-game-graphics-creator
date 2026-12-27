@@ -1,19 +1,3 @@
-# Release Notes — 1.0.0-rc2
+# 1.3.0 — GPT Byggaren 1.7.1 migration
 
-## Current scope
-
-This release candidate contains the current Game Graphics Creator Builder configuration, 13 approved permanent Knowledge files, request/delivery contracts, schemas/templates, reusable Preview fixtures, and regression tests G01–G16.
-
-It also includes synchronized Custom GPT and portable Chat distribution tooling.
-
-## Validation status
-
-Automated distribution build and validation pass for the current package. GPT Preview cases G01–G16 remain the authoritative manual regression suite and must be executed before broader publication.
-
-## Deferred / external verification
-
-Production-quality image generation, identity consistency, runtime integration, SpriteKit behavior, TV readability and physical-device behavior require manual or external verification where applicable.
-
-## Repository maintenance
-
-Prompt-by-prompt implementation result files and historical preflight snapshots are intentionally not kept in the current working tree. Git history is the source for those development records.
+Adds Claude Plugin (including start routing), updates all six runtime packages and source archive generation, and reconciles CI/status. Existing domain behavior and test evidence are preserved. No production or cross-host acceptance is implied. See [migration report](migration-gpt-byggaren-1.7.1.md).

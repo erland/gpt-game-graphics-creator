@@ -18,20 +18,22 @@ progress:
 state:
   overall: blocked
   blocking_issues:
-  - Host-specific G01–G16 Preview tests not run
-  - Functional image generation and file-delivery pipeline not verified
-  - Disabled peer runtimes not host-validated
+  - Remaining G03–G10 and G13–G15 host tests not run
+  - Functional image generation and binary asset delivery not fully verified across
+    six runtimes
+  - Claude Plugin installation and start routing not host-tested
   warnings:
-  - Modular Skill architecture deferred pending behavioral traceability review
+  - Historical 1.2.1 scoped ChatGPT acceptance is not evidence for 1.3.0 host parity
   - Historical duplicated Markdown templates retained
 next_step:
   recommended: 6
   title: Functional host verification and release readiness
-  reason: Packages pass; G01–G16 and image/file pipeline remain unverified
+  reason: Six runtime packages built and validated; complete remaining host acceptance
+    and rerun scoped tests for current release.
 resume:
   supported: true
   required_files:
   - gpt-project.yaml
-  - assistant/instructions.md
+  - canonical/core.md
   - project-status.yaml
   human_readable_status: STATUS.md

@@ -70,7 +70,8 @@ runtime:
       definitions:
       - id: graphics-creation
         name: Graphics Creation
-        description: Create and refine game graphics, style lock, sprites and visual assets.
+        description: Create and refine game graphics, style lock, sprites and visual
+          assets.
         references:
         - knowledge/03-ART-DIRECTION-AND-STYLE-LOCK.md
         - knowledge/05-TILESETS-AND-TILEMAP-ASSETS.md
@@ -82,7 +83,8 @@ runtime:
         - knowledge/13-PROTOTYPE-TO-PRODUCTION-ART.md
       - id: asset-production
         name: Asset Production
-        description: Validate, normalize, package, and deliver structured graphics assets.
+        description: Validate, normalize, package, and deliver structured graphics
+          assets.
         references:
         - knowledge/00-KNOWLEDGE-MANIFEST.md
         - knowledge/01-ROLE-AND-RESPONSIBILITY.md
@@ -112,6 +114,15 @@ runtime:
       require_manifest: true
       require_skill: true
       require_skill_frontmatter: true
+  claude_plugin:
+    enabled: true
+    role: peer_distribution
+    mode: claude_plugin
+    templates:
+      readme: templates/README.claude-plugin.md.tpl
+    compatibility: reduced
+    status: package_build_only_host_unverified
+    assessment: docs/migration-gpt-byggaren-1.7.1.md
 capabilities:
   critical:
   - image_generation
@@ -125,7 +136,7 @@ capabilities:
 release:
   version_file: VERSION
   preserve_current_version: true
-  current_version: 1.0.0-rc2
+  current_version: 1.3.0
   publication_status: private_until_preflight
   manual_preview_tests:
     manifest: tests/TEST-MANIFEST.yaml
@@ -148,7 +159,7 @@ workspace_state:
     agent: runtime_managed
   schema: schemas/workspace-state-contract.schema.json
 build_system:
-  model: docs/build-system-1.6.33.md
+  model: docs/build-system-1.7.1.md
   build_script: scripts/build_distributions.py
   validation_script: scripts/validate_distributions.py
   targets:
@@ -158,6 +169,7 @@ build_system:
   - claude_skills
   - opencode
   - plugin
+  - claude_plugin
   runtime_targets:
     chat:
       runtime_id: chatgpt_chat
@@ -189,6 +201,12 @@ build_system:
       builder: plugin
       artifact_type: plugin_zip
       filename_pattern: <project-id>-plugin-<version>.zip
+    claude_plugin:
+      builder: claude_plugin
+      runtime_key: claude_plugin
+      runtime_id: claude_plugin
+      artifact_type: claude_plugin_zip
+      filename_pattern: <project-id>-claude-plugin-<version>.zip
   output_root: dist
   working_root: build
   deterministic_zip: true
@@ -200,6 +218,7 @@ build_system:
   - .git/**
   - '**/__pycache__/**'
   - '**/.pytest_cache/**'
+  runtime_target_contract: 2
 structure:
   conversation_starters:
     path: builder
@@ -255,3 +274,13 @@ skills:
     assets: []
     scripts: []
   schema: schemas/game-graphics-modular-skills.schema.json
+build:
+  build_claude_plugin_zip: true
+runtime_parity:
+  registered_runtimes:
+  - chatgpt_chat
+  - openai_plugin
+  - claude_project
+  - claude_skills
+  - opencode
+  - claude_plugin
