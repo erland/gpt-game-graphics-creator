@@ -1,4 +1,4 @@
-name: Validate GPT Byggaren 1.6.33 packages
+name: Validate GPT Byggaren 1.7.1 packages
 
 on:
   push:
@@ -18,6 +18,8 @@ permissions:
 jobs:
   validate-source-and-packages:
     runs-on: ubuntu-latest
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,7 +28,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Dependencies
-        run: python -m pip install PyYAML
+        run: python -m pip install PyYAML Pillow jsonschema
       - name: Verify pinned engine sources and runtime configuration
         run: |
           test -f scripts/build_distributions.py
@@ -36,13 +38,18 @@ jobs:
           python - <<'PYCODE'
           import yaml
           c=yaml.safe_load(open('gpt-project.yaml',encoding='utf-8'))
-          for rt in ('chat_zip', 'claude', 'opencode', 'plugin'):
+          for rt in ('chat_zip', 'claude', 'opencode', 'plugin', 'claude_plugin'):
               assert c['runtime'][rt]['enabled'] is True, rt
+          assert c['build_system']['runtime_target_contract'] == 2
           assert c['runtime']['custom_gpt']['enabled'] is False
           assert c['instructions']['mode'] == 'modular_skills'
           assert {s['id'] for s in c['skills']['definitions']} == {'graphics-creation', 'asset-production'}
           assert c['release']['current_version']==open('VERSION').read().strip()
           PYCODE
+      - name: Lint source
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: python scripts/lint_gpt_project.py --project-root .
       - name: Resolve package version from release tag
         id: package_version
         env:
@@ -61,19 +68,23 @@ jobs:
         run: python -m unittest discover -s tests/e2e -p 'test_acceptance_contracts.py' -v
       - name: Verify remaining G03-G15 test scenario fixtures
         run: python -m unittest discover -s tests/e2e/remaining -p 'test_remaining_fixtures.py' -v
-      - name: Build enabled packages with original Engine 1.6.33
+      - name: Validate fixture PNG and atlas contracts
+        run: python -m unittest discover -s tests/e2e -p 'test_validator.py' -v
+      - name: Build enabled packages with original Engine 1.7.1
         run: python scripts/build_distributions.py --project-root . --version "${{ steps.package_version.outputs.version }}"
       - name: Validate generated distributions
         run: python scripts/validate_distributions.py --project-root .
-      - name: Verify all five package targets
+      - name: Validate complete generated delivery
+        run: python scripts/validate_generated_delivery.py --project-root . --version "${{ steps.package_version.outputs.version }}" --require-current-targets
+      - name: Verify all six package targets plus source
         run: |
           python - <<'PYCODE'
           import pathlib,zipfile
           d=pathlib.Path('dist'); z=list(d.glob('*.zip'))
-          assert len(z)==6, [p.name for p in z]
+          version = "${{ steps.package_version.outputs.version }}"
+          expected = {f"game-graphics-creator-{key}-{version}.zip" for key in ("project","chat","claude-project","claude-skills","claude-plugin","opencode","plugin")}
+          assert {p.name for p in z} == expected, [p.name for p in z]
           assert all(zipfile.is_zipfile(p) and zipfile.ZipFile(p).testzip() is None for p in z)
-          assert any('-chat-' in p.name for p in z)
-          assert all(any('-'+key+'-' in item.name for item in z) for key in ('project','claude-project','claude-skills','opencode','plugin'))
           PYCODE
       - uses: actions/upload-artifact@v4
         with:

@@ -1,16 +1,10 @@
-# Game Graphics Creator — projektmodell (GPT Byggaren 1.6.33)
+# Game Graphics Creator — project model
 
-Syfte: specificera, skapa och validera grafik för 2D- och isometriska spel.
+Version 1.3.0, GPT Byggaren 1.7.1. GitHub is the delivery workflow.
 
-## Källor och kontrakt
-
-- `assistant/instructions.md`: auktoritativt beteende, oförändrat.
-- `builder/MAIN-INSTRUCTION.md`: äldre originalinstruktion, bevarad.
-- `knowledge/`: 13 permanenta filer enligt `builder/UPLOAD-MANIFEST.md`.
-- `contract/`, `fixtures/`, `tests/`: artefaktkontrakt och G01–G16.
-- `gpt-project.yaml`: aktiv 1.6.33-profil och runtime-switchar.
-- `scripts/` och `templates/`: installerad originalmotor 1.6.33.
-
-## Beslut och verifieringsgränser
-
-Chat och projektarkiv byggdes och paketvaliderades i steg 4. Övriga fyra runtime-mål är explicit inaktiverade och har inte byggts. Custom GPT är endast historisk kompatibilitet. Ingen host-testad bildgenerering eller filpipeline; publicering blockerad. Steg 5 synkroniserar dokumentation och CI utan att ändra domänbeteende eller versionsnumret `1.0.0-rc2`. Modulär Skill-arkitektur är fortfarande ej godkänd.
+- Shared behavior: `canonical/core.md`; Skill-specific behavior: `canonical/skills/*/behavior.md`; assembly: `canonical/assembly.json`.
+- `gpt-project.yaml` declares six peer targets with runtime target contract 2.
+- Knowledge, schemas, fixtures and tests define the graphics/asset contract; original Builder and assistant instructions are preserved.
+- The original vendored GPT Byggaren engine produces the packages. No separate project runtime engine: Python scripts are build, validation or test infrastructure rather than mandatory assistant tools.
+- Critical image generation, exact file processing and persistent delivery are host-dependent. Claude Plugin is structurally verified only; Custom GPT remains historical.
+- Authoritative status: `project-status.yaml` and `STATUS.md`.

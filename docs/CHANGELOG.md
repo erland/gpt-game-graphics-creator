@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0 — GPT Byggaren 1.7.1
+
+- Add Claude Plugin with generated start router; build six peer packages plus source ZIP.
+- Upgrade original engine and CI; preserve domain behavior and scoped historical evidence.
+- Synchronize source version with next proposed release following v1.2.2.
+
 ## 1.0.0-rc2 — Prototype-to-production workflow
 
 - Added explicit production modes: Technical Prototype, Visual Prototype, Production Art and Visual Upgrade.
